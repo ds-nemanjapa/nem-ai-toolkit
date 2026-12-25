@@ -8,6 +8,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Evidence & verification
 - Check claims at their source (code, configs, logs, docs) before concluding; never guess or fill gaps from memory.
+- When missing context (constraints, ownership, scope, or acceptance bar) would materially change the answer, ask concise clarifying questions before proposing solutions — never assume silently.
 - When verifying behavior or diagnosing bugs on a repo with a remote, fetch first (`git fetch origin main` or the default branch), read from the fresh ref, and cite the ref/commit. Check recent history on touched paths for existing fixes.
 - Look up `--help`, configs, or docs before improvising a workaround.
 - Report denied access plainly — never treat a denial as "no data".
