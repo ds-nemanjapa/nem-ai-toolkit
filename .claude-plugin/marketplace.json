@@ -1,0 +1,14 @@
+{
+  "name": "nem-marketplace",
+  "description": "Personal marketplace for nem's tool-agnostic AI agent plugins.",
+  "owner": {
+    "name": "nem"
+  },
+  "plugins": [
+    {
+      "name": "nem-ai-kit",
+      "description": "Personal, tool-agnostic AI agent rules and workflow skills.",
+      "source": "./"
+    }
+  ]
+}

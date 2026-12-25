@@ -1,8 +1,7 @@
 # nem-ai-kit
 
 Lean, tool-agnostic personal plugin for **Antigravity**, **Claude Code**, and
-**Codex**. Designed to sit alongside company- or repo-specific plugins (such as
-`DS-DP-S/ai-toolkit`) with zero naming collisions.
+**Codex**. Designed to sit alongside company- or repo-specific plugins with zero naming collisions.
 
 ## Structure
 
@@ -62,7 +61,7 @@ directory is scanned one level deep for plugin folders):
 {
   "entries": [
     {
-      "path": "/Users/nemanja/repos",
+      "path": "/path/to/repos",
       "include_only": ["nem-ai-kit"]
     }
   ]
