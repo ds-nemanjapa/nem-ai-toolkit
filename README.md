@@ -68,10 +68,11 @@ directory is scanned one level deep for plugin folders):
 }
 ```
 
-Or install from Git once pushed:
+Or install from a local directory or existing Claude Code install:
 
 ```bash
-agy plugin install <repo-url>
+agy plugin install /path/to/nem-ai-kit
+agy plugin import claude
 ```
 
 ### Claude Code

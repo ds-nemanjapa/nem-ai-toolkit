@@ -1,5 +1,7 @@
 {
   "name": "nem-ai-kit",
+  "version": "0.1.0",
+  "description": "Personal, tool-agnostic AI agent rules and workflow skills.",
   "author": {
     "name": "nem"
   }
