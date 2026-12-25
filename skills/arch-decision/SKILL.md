@@ -29,5 +29,6 @@ configs, or docs — do not guess system behavior.
 
 - **Context & constraints** — concise bullets.
 - **Options** — compact comparison table (Option | Pros | Cons | Reversibility).
-- **Recommendation** — choice, rationale, and accepted trade-offs.
+- **Recommendation** — choice, rationale, accepted trade-offs, and a 3–5 step
+  sketch of how it works end-to-end.
 - **Open risks / next step** — concrete checks or spike if needed.
