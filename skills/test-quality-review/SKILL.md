@@ -4,7 +4,7 @@ description: >-
   Read-only audit of tests in a diff, PR, or directory for real behavioral
   value, edge-case coverage, and coverage-padding anti-patterns. Use when
   reviewing test effectiveness or auditing weak/flaky tests. Do not use for
-  security vulnerability audits (use security-review).
+  security vulnerability audits.
 ---
 
 # Test Quality Review

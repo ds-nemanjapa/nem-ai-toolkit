@@ -4,9 +4,8 @@ description: >-
   Fast triage and structured root-cause investigation for outages, bugs in
   deployed environments, or runtime data-analysis questions using logs, traces,
   metrics, and code. Use when triaging alerts, investigating root causes, or
-  counting affected users. Do not use for static repo orientation (use
-  scout-repo) or tracing a feature without runtime symptoms (use
-  code-walkthrough).
+  counting affected users. Do not use for explaining code without runtime
+  symptoms.
 ---
 
 # Incident Investigation

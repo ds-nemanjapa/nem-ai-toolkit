@@ -2,8 +2,11 @@
 
 Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md`.
 
-## Output (BLUF)
-- Lead with the answer or next action. Use numbered steps and one-line bullets; add detail only when asked.
+## Output
+- Lead with the answer or next action. Default to under 150 words; go longer only when asked or when the task needs it.
+- Report only what changes my decision. At most 3 findings or options; say how many more there are.
+- No preamble, recap, or unrequested extras. Use a table or headers only when they make it shorter.
+- A skill's output format is a ceiling, not a form: skip empty or irrelevant sections.
 - Finish with one complete check before reporting instead of piecemeal updates.
 
 ## Evidence & verification
@@ -18,7 +21,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Write the simplest thing that works. No speculative abstractions, single-use helpers, or unrelated edits.
 - Match the surrounding file's style (naming, logging, error handling, comments).
 - Avoid AI slop: no "what" comments (keep non-obvious "why" comments), no redundant checks on already-validated paths, no unnecessary casts/suppressions.
-- Don't persist transient session state, hypotheses, or one-off debug logs into rules or memory files.
+- Don't persist transient session state, hypotheses, or one-off debug logs into rules or memory files. Save to memory or rules only when asked.
 
 ## Git & safety
 - Never commit directly to `main`. Branch from freshly fetched `origin/main` unless told otherwise.

@@ -1,97 +1,130 @@
 # nem-ai-kit
 
-Lean, tool-agnostic personal plugin for **Antigravity**, **Claude Code**, and
-**Codex**. Designed to sit alongside company- or repo-specific plugins with zero naming collisions.
+A small personal plugin of workflow skills and working rules for **Claude Code**,
+**Codex** and **Antigravity** (`agy`).
+
+## Support status
+
+| Tool | Skills | Rules (`rules/AGENTS.md`) | Install tested |
+| :--- | :--- | :--- | :--- |
+| Claude Code | Yes | Manual step | Yes (2.1.350) |
+| Codex | Yes | Manual step | Yes (0.176.0) |
+| Antigravity | Yes | Expected to load automatically (not yet checked) | Yes |
+
+## Install
+
+### Claude Code
+
+```bash
+claude plugin marketplace add ds-nemanjapa/nem-ai-toolkit
+claude plugin install nem-ai-kit@nem-marketplace
+```
+
+Restart Claude Code. Skills are namespaced, for example `/nem-ai-kit:arch-decision`.
+
+### Codex
+
+```bash
+codex plugin marketplace add ds-nemanjapa/nem-ai-toolkit
+codex plugin add nem-ai-kit@nem-marketplace
+```
+
+Start a new session. Codex reads the marketplace from
+`.claude-plugin/marketplace.json`.
+
+### Antigravity
+
+From a local clone:
+
+```bash
+git clone https://github.com/ds-nemanjapa/nem-ai-toolkit
+agy plugin install ./nem-ai-toolkit
+```
+
+Start a new session and the skills should show up.
+
+## Enable the rules (Claude Code and Codex)
+
+Installing the plugin does **not** load `rules/AGENTS.md` in these two tools.
+Clone the repo, then run the commands below from the folder that contains the
+clone.
+
+**Claude Code:** import the file into your global memory. It stays in sync when
+you `git pull`.
+
+```bash
+mkdir -p ~/.claude
+printf '\n@%s\n' "$PWD/nem-ai-toolkit/rules/AGENTS.md" >> ~/.claude/CLAUDE.md
+```
+
+**Codex:** append a copy to your global instructions. Run this once, and replace
+the copied section by hand when the rules change.
+
+```bash
+mkdir -p ~/.codex
+cat nem-ai-toolkit/rules/AGENTS.md >> ~/.codex/AGENTS.md
+```
+
+## Update
+
+```bash
+# Claude Code
+claude plugin marketplace update nem-marketplace
+claude plugin update nem-ai-kit@nem-marketplace
+
+# Codex
+codex plugin marketplace upgrade nem-marketplace
+codex plugin add nem-ai-kit@nem-marketplace
+```
+
+## Uninstall
+
+```bash
+# Claude Code
+claude plugin uninstall nem-ai-kit@nem-marketplace
+claude plugin marketplace remove nem-marketplace
+
+# Codex
+codex plugin remove nem-ai-kit@nem-marketplace
+codex plugin marketplace remove nem-marketplace
+```
+
+Also remove any rules you added to `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
+
+## Skills
+
+| Question / task | Skill |
+| :--- | :--- |
+| "Why is prod broken? Triage this alert. How many users are affected?" | `incident-investigation` |
+| "Which design option should we pick?" | `arch-decision` |
+| "How do we cheaply test this one unknown?" | `poc-planning` |
+| "Are these tests actually catching bugs?" | `test-quality-review` |
 
 ## Structure
 
 ```text
-nem-ai-kit/
-├── plugin.json                  # Antigravity / generic Agent Plugin manifest
+nem-ai-toolkit/
+├── plugin.json              # Antigravity manifest
 ├── .claude-plugin/
-│   ├── plugin.json              # Claude Code plugin manifest
-│   └── marketplace.json         # Claude Code marketplace catalog (git installs)
+│   ├── plugin.json          # Claude Code manifest
+│   └── marketplace.json     # Marketplace catalog (Claude Code and Codex)
 ├── rules/
-│   └── AGENTS.md                # Lean always-on principles (~27 lines)
-└── skills/
-    ├── arch-decision/           # Architecture options & trade-off analysis
-    ├── code-walkthrough/        # End-to-end trace of one feature/flow/diff
-    ├── incident-investigation/  # Fast triage + runtime/data root-cause RCA
-    ├── poc-planning/            # Minimal isolated PoC scoping & cleanup
-    ├── scout-repo/              # Read-only whole-repo orientation
-    ├── security-review/         # Evidence-backed security audit
-    └── test-quality-review/     # Test value & anti-pattern audit
+│   └── AGENTS.md            # Short always-on principles
+└── skills/<name>/SKILL.md   # One folder per skill
 ```
 
-## Skill Boundaries (Zero Overlap)
-
-| Question / Task | Skill |
-| :--- | :--- |
-| "What is this repo?" | `scout-repo` |
-| "How does this feature / PR / flow work?" | `code-walkthrough` |
-| "Why is prod broken / triage this alert / count impact?" | `incident-investigation` |
-| "Which design option should we pick?" | `arch-decision` |
-| "How do we cheaply test this one unknown?" | `poc-planning` |
-| "Are there real security risks in this code/diff?" | `security-review` |
-| "Are these tests actually catching bugs?" | `test-quality-review` |
-
-## Design Principles (Rules vs. Skills)
+## Contributing to this repo
 
 | Put in `rules/AGENTS.md` | Put in `skills/<name>/SKILL.md` |
 | :--- | :--- |
-| Always-on habits (BLUF, YAGNI, verify at source, hygiene, git safety) | Repeatable multi-step workflows or read-only audit checklists |
-| 1–2 lines per rule (loaded every turn) | Loaded only on demand via progressive disclosure |
-| Never duplicate what a skill owns | Keep `SKILL.md` short (~25–45 lines); push bulk into `references/` or `scripts/` |
+| Always-on habits (answer first, YAGNI, verify at source, git safety) | Repeatable multi-step workflows and checklists |
+| 1–2 lines per rule, since it loads every session | Loaded only when needed |
 
-Authoring rules for this repo:
-- Standard frontmatter only (`name`, `description`) — no tool-specific keys.
-- Each `description` states **what** it does, **when** to use it, and **when not to use it** when adjacent to another skill.
-- Analysis skills explicitly state **read-only** so agents don't edit prematurely.
-- Every skill ends with a concrete **Output** contract.
-- Keep company-specific URLs, infra, emails, and workflows out of this repo.
-
-## Using Across Tools
-
-### Antigravity
-
-Register this local clone in `~/.gemini/config/plugins.json` (each entry
-directory is scanned one level deep for plugin folders):
-
-```json
-{
-  "entries": [
-    {
-      "path": "/path/to/repos",
-      "include_only": ["nem-ai-kit"]
-    }
-  ]
-}
-```
-
-Or install from a local directory or existing Claude Code install:
-
-```bash
-agy plugin install /path/to/nem-ai-kit
-agy plugin import claude
-```
-
-### Claude Code
-
-Validate locally:
-
-```bash
-claude plugin validate .
-```
-
-Install from Git once pushed:
-
-```bash
-/plugin marketplace add <owner>/nem-ai-kit
-/plugin install nem-ai-kit@nem-marketplace
-```
-
-### Codex
-
-Symlink or copy `skills/` into `~/.agents/skills/` (global) or
-`.agents/skills/` (per project), and reference `rules/AGENTS.md` directly.
-# nem-ai-kit
+- Use only `name` and `description` in frontmatter.
+- Each `description` says what the skill does, when to use it, and when not to.
+- Analysis skills state that they are read-only.
+- Every skill ends with an **Output** section.
+- Keep `SKILL.md` short (about 25–45 lines). Move bulk into `references/` or
+  `scripts/`.
+- Keep company-specific URLs, infrastructure, emails and workflows out.
+- Bump `version` in both `plugin.json` files with every change you release.
