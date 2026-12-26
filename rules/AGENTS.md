@@ -30,7 +30,8 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Don't persist transient session state, hypotheses, or one-off debug logs into rules or memory files. Save to memory or rules only when asked.
 
 ## Git & safety
-- Never commit directly to `main`. Branch from freshly fetched `origin/main` unless told otherwise.
+- Work through PRs: branch from freshly fetched `origin/main`, never commit or push to `main`, so I can review first.
+- Keep history small: one commit per logical change. When asked to commit a fix to unmerged work of mine, amend instead of adding a commit, and ask before force-pushing.
 - Don't commit, amend, write commit messages, push, or edit/comment on PRs unless asked for that specific action.
 - Follow the repo's own commit convention and PR template when present.
 - Include the absolute folder path and branch when reporting edits.
