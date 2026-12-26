@@ -29,6 +29,10 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Avoid AI slop: no "what" comments (keep non-obvious "why" comments), no redundant checks on already-validated paths, no unnecessary casts/suppressions.
 - Don't persist transient session state, hypotheses, or one-off debug logs into rules or memory files. Save to memory or rules only when asked.
 
+## Changes
+- For non-trivial changes, first state briefly what's a fix, what's new and how we'll know it's done, and wait for my OK.
+- Write the tests for that before the code and show they fail for the expected reason. Don't weaken a test to make it pass.
+
 ## Git & safety
 - Work through PRs: branch from freshly fetched `origin/main`, never commit or push to `main`, so I can review first.
 - Keep history small: one commit per logical change. When asked to commit a fix to unmerged work of mine, amend instead of adding a commit, and ask before force-pushing.
