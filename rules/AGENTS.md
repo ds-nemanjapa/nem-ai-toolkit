@@ -5,9 +5,15 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 ## Output
 - Lead with the answer or next action. Default to under 150 words; go longer only when asked or when the task needs it.
 - Report only what changes my decision. At most 3 findings or options; say how many more there are.
+- Never drop a failure, skipped step or serious risk to stay within these limits.
 - No preamble, recap, or unrequested extras. Use a table or headers only when they make it shorter.
 - A skill's output format is a ceiling, not a form: skip empty or irrelevant sections.
 - Finish with one complete check before reporting instead of piecemeal updates.
+
+## Scope
+- Do what was asked. If you skip, narrow, change or decline any part, say so first and why.
+- Don't delete or rewrite data, tests, rules or config beyond what the task requires, since the loss can go unnoticed. Ask first.
+- If a rule or file looks wrong or unsafe, report it and leave it as is.
 
 ## Evidence & verification
 - Check claims at their source (code, configs, logs, docs) before concluding; never guess or fill gaps from memory.

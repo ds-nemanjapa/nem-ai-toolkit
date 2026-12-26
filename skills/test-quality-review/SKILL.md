@@ -42,4 +42,5 @@ behavior broke.
 
 Report findings ordered by severity (**high**: hides real bugs / false pass;
 **medium**: brittle or missing key edge case; **low**: clarity/duplication)
-with `path:line`, why it's weak, and the concrete fix.
+with `path:line`, why it's weak, and the concrete fix. List every **high**
+finding, even if that exceeds a general findings limit.

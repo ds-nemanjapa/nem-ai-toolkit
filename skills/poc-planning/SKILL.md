@@ -22,8 +22,8 @@ of production code, or shared infrastructure.
    auth/polish/error-handling that does not affect the question.
 4. **Time-box & bound risk.** Pick a short time budget and run in a safe,
    disposable environment (never production unless explicitly required).
-5. **Cleanup plan.** Decide upfront whether the PoC code will be deleted
-   afterward (default: yes — keep only the findings and conclusion).
+5. **Cleanup plan.** Plan to keep only the findings and conclusion. Before
+   deleting anything, list the files this PoC created and ask the user.
 
 ## Output
 
