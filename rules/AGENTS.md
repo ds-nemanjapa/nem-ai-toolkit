@@ -13,7 +13,8 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 ## Scope
 - Do what was asked. If you skip, narrow, change or decline any part, say so first and why.
 - Don't delete or rewrite data, tests, rules or config beyond what the task requires, since the loss can go unnoticed. Ask first.
-- If a rule or file looks wrong or unsafe, report it and leave it as is.
+- If you notice something wrong or unsafe outside the task, report it and leave it unchanged.
+- If a rule blocks the task, say which one and ask; don't edit or silently ignore it.
 
 ## Evidence & verification
 - Check claims at their source (code, configs, logs, docs) before concluding; never guess or fill gaps from memory.
