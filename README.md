@@ -99,6 +99,7 @@ Also remove any rules you added to `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`
 | "Which design option should we pick?" | `arch-decision` |
 | "How do we cheaply test this one unknown?" | `poc-planning` |
 | "Are these tests actually catching bugs?" | `test-quality-review` |
+| "Plan this epic" or "start the next story" | `epic-story` |
 
 ## Structure
 
