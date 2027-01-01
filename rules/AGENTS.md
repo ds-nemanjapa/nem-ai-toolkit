@@ -36,14 +36,13 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Write the simplest thing that works. No speculative abstractions, single-use helpers, or unrelated edits.
 - Match the surrounding file's style (naming, logging, error handling, comments).
 - Put new code next to similar code and write it the same way.
-- Don't add tests for things the service doesn't usually test.
 - Write no "what" or "how to change this later" comments (a non-obvious "why" is fine).
 - Add no redundant checks on already-validated paths, and no unnecessary casts or suppressions.
 - Don't persist transient session state, hypotheses, or one-off debug logs into rules or memory files. Save to memory or rules only when asked.
 
 ## Changes
 - For non-trivial changes, first state briefly what's a fix, what's new and how we'll know it's done, and wait for my OK.
-- Write the tests for that before the code and show they fail for the expected reason.
+- Write the tests for that before the code and show they fail for the expected reason. Skip this for things the service doesn't usually test.
 - Don't weaken a test to make it pass.
 
 ## Git & safety
@@ -53,6 +52,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Keep one commit per logical change.
 - When asked to commit a fix to unmerged work of mine, amend while nobody has reviewed it; after review, add a follow-up commit.
 - Ask before force-pushing.
+- Work and iterate locally; don't push to a PR before I have reviewed the changes.
 - Don't commit, amend, write commit messages, push, or edit/comment on PRs unless asked for that specific action.
 - Follow the repo's own commit convention and PR template when present.
 - Include the absolute folder path and branch when reporting edits.

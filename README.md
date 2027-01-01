@@ -20,7 +20,7 @@ claude plugin marketplace add ds-nemanjapa/nem-ai-toolkit
 claude plugin install nem-ai-kit@nem-marketplace
 ```
 
-Restart Claude Code. Skills are namespaced, for example `/nem-ai-kit:arch-decision`.
+Restart Claude Code. Skills are namespaced, for example `/nem-ai-kit:epic-story`.
 
 ### Codex
 
@@ -95,9 +95,6 @@ Also remove the three links above.
 | Question / task | Skill |
 | :--- | :--- |
 | "Why is prod broken? Triage this alert. How many users are affected?" | `incident-investigation` |
-| "Which design option should we pick?" | `arch-decision` |
-| "How do we cheaply test this one unknown?" | `poc-planning` |
-| "Are these tests actually catching bugs?" | `test-quality-review` |
 | "Plan this epic" or "start the next story" | `epic-story` |
 
 ## Structure
