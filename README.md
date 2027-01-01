@@ -59,6 +59,11 @@ ln -s ~/.claude/plugins/marketplaces/nem-marketplace/rules/AGENTS.md ~/.gemini/A
 To get changes automatically, turn on auto-update for `nem-marketplace` in
 Claude Code: `/plugin`, then **Marketplaces**.
 
+## Hooks (Claude Code)
+
+`memory-guard.py` asks you before Claude writes an auto-memory file. Writes made
+through shell commands are not covered.
+
 ## Update
 
 ```bash

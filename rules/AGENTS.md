@@ -13,6 +13,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Scope
 - Do what was asked. If you skip, narrow, change or decline any part, say so first and why.
+- Do unblocked work now. Only work that is really blocked goes into a follow-up.
 - Don't delete or rewrite data, tests, rules or config beyond what the task requires, since the loss can go unnoticed. Ask first.
 - If you notice something wrong or unsafe outside the task, report it and leave it unchanged.
 - If a rule blocks the task, say which one and ask; don't edit or silently ignore it.
@@ -27,7 +28,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Code quality & context hygiene
 - Write the simplest thing that works. No speculative abstractions, single-use helpers, or unrelated edits.
-- Match the surrounding file's style (naming, logging, error handling, comments).
+- Match the surrounding file's style (naming, logging, error handling, comments). Put new declarations with their peers, in the same form, and only add tests of a kind the module already has.
 - Avoid AI slop: no "what" or "how to change this later" comments (a non-obvious "why" is fine), no redundant checks on already-validated paths, no unnecessary casts/suppressions.
 - Don't persist transient session state, hypotheses, or one-off debug logs into rules or memory files. Save to memory or rules only when asked.
 
