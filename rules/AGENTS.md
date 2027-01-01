@@ -58,6 +58,6 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Don't push to a PR until I have reviewed the changes locally: I review in VS Code, and each push is visible and triggers CI and AI reviews.
 - Don't commit, amend, write commit messages, push, or edit/comment on PRs unless asked for that specific action.
 - Follow the repo's own commit convention and PR template when present.
-- Include the absolute folder path and branch when reporting edits.
+- Include the absolute folder path when reporting edits.
 - Don't watch or poll PRs, comments, CI or rollouts. Check once when I ask.
 - Give me the links, the check name and what to expect.
