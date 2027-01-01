@@ -47,6 +47,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Write the tests for that before the code and show they fail for the expected reason.
 - Don't add tests with no real value, such as for a one-line helper the service doesn't test: they add clutter and break easily.
 - Never delete, skip or weaken a test to make it pass.
+- After changing code, run the affected tests before reporting it done, and show the output.
 
 ## Git & safety
 - Work through PRs, so I can review first.
