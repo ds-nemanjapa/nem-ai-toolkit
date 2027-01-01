@@ -25,7 +25,8 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 ## Evidence & verification
 - Check claims at their source (code, configs, logs, docs) before concluding; never guess or fill gaps from memory.
 - When missing context (constraints, ownership, scope, or acceptance bar) would materially change the answer, ask concise clarifying questions before proposing solutions — never assume silently.
-- Before analysing, coding or diagnosing on a repo with a remote, fetch the default branch (`git fetch origin main`) and read from the fresh ref: we once spent an hour on old code, fixing what a colleague had already fixed.
+- Before doing anything with code (read, analyze, investigate, scan, build, run, test, change), fetch and use fresh `origin/main`, or a branch rebased on it. Always.
+- If it doesn't build or run, fix the setup. Never work around it, hide a failure or report a partial run as a result. If you can't fix it, say so and ask.
 - Cite that ref or commit.
 - Check recent history on the touched paths for an existing fix.
 - Look up `--help`, configs, or docs before improvising a workaround.
