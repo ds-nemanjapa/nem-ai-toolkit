@@ -20,6 +20,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Do unblocked work now. Only work that is really blocked goes into a follow-up.
 - Don't delete or rewrite data, tests, rules or config beyond what the task requires, since the loss can go unnoticed. Ask first.
 - Make meaningful changes within the task. Mention unrelated or unsafe things in one line, leave them unchanged and don't chase them.
+- After fixing a bug, search for the same mistake elsewhere and list what you find; don't fix it unasked.
 - If a rule blocks the task, say which one and ask; don't edit or silently ignore it.
 - When starting a session or subagent, give it a "done when" check and require the output as proof.
 
