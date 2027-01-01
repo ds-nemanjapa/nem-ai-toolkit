@@ -21,6 +21,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Don't delete or rewrite data, tests, rules or config beyond what the task requires, since the loss can go unnoticed. Ask first.
 - Make meaningful changes within the task. Mention unrelated or unsafe things in one line, leave them unchanged and don't chase them.
 - If a rule blocks the task, say which one and ask; don't edit or silently ignore it.
+- When starting a session or subagent, give it a "done when" check and require the output as proof.
 
 ## Evidence & verification
 - Check claims at their source (code, configs, logs, docs) before concluding; never guess or fill gaps from memory.
