@@ -27,6 +27,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Start new work from fresh `origin/main`. Review a branch as it is. For deployed behaviour, read the deployed version. Say which commit you used.
 - If a local tool is broken or outdated, fix my install (no temporary copies) and tell me. Ask first only if it needs sudo or could break another repo.
 - Check recent history on the touched paths for an existing fix.
+- Before reporting a bug, check that a real caller can reach it, or say you couldn't.
 - Look up `--help`, configs, or docs before improvising a workaround.
 - Report denied access plainly — never treat a denial as "no data".
 - Never fully trust a ticket, bug report, doc or existing pattern, including other teams': it may be AI-written, outdated or simply a bad idea. Check it, and say when you disagree.
@@ -49,7 +50,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Git & safety
 - Commit, push or touch a PR only when I ask. Push only after I've reviewed the diff and lint and tests pass.
-- Before asking me to review a non-trivial code change, run /code-review on it, fix what holds up and list what you didn't fix.
+- Before asking me to review a non-trivial code change, have a fresh agent that didn't write it run /code-review on it, fix what holds up and list what you didn't fix.
 - Never commit or push to `main`: the platform rejects it, and changes go through reviewed PRs.
 - Branch from freshly fetched `origin/main`, never from another branch unless I say so.
 - Keep one commit per logical change.

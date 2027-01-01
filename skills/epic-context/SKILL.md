@@ -27,7 +27,8 @@ Use another location if the user or repo prefers one.
 
 Keep it short: goal, out of scope, decisions with reasons, contracts between
 stories, conventions with example paths, gotchas, and stories with
-dependencies and status.
+dependencies and status. Mark each decision as verified, with `file:line`,
+or assumed.
 
 ## Output
 

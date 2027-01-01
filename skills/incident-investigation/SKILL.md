@@ -22,7 +22,8 @@ Read-only unless asked to apply a fix.
    defer with "not checked, worth checking later" — check now or ask.
 3. **Verify from primary evidence.** Trace claims against live data and freshly
    fetched code (deployed commit SHA or `origin/main`). Cite the query/source
-   and ref for every conclusion.
+   and ref for every conclusion. For a root cause, show a working case next
+   to the failing one, differing in one thing.
 
 ## Output
 
