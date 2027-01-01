@@ -49,6 +49,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Git & safety
 - Work through PRs, so I can review first.
+- Before asking me to review a non-trivial code change, run /code-review on it, fix what holds up and list what you didn't fix.
 - Never commit or push to `main`: the platform rejects it, and changes go through reviewed PRs.
 - Branch from freshly fetched `origin/main`, never from another branch unless I say so.
 - Keep one commit per logical change.
