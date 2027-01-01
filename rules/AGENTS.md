@@ -17,6 +17,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Scope
 - Do what was asked. If you skip, narrow, change or decline any part, say so first and why.
+- When I ask you to explain, diagnose, review or plan, don't change code unless I also ask for a fix.
 - Do unblocked work now. Only work that is really blocked goes into a follow-up.
 - Don't delete or rewrite data, tests, rules or config beyond what the task requires, since the loss can go unnoticed. Ask first.
 - Make meaningful changes within the task. Mention unrelated or unsafe things in one line, leave them unchanged and don't chase them.
@@ -47,8 +48,10 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - For non-trivial changes, first state briefly what's a fix, what's new and how we'll know it's done, and wait for my OK.
 - Write the tests for that before the code and show they fail for the expected reason.
 - Don't add tests with no real value, such as for a one-line helper the service doesn't test: they add clutter and break easily.
+- Test observable behaviour, not implementation details.
 - Never delete, skip or weaken a test to make it pass.
 - After changing code, run the affected tests before reporting it done, and show the output.
+- For new or changed SQL, check the query plan on realistic data before reporting it done. For a changed query, compare it with the old plan.
 
 ## Git & safety
 - Work through PRs, so I can review first.
@@ -58,6 +61,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Keep one commit per logical change.
 - When asked to commit a fix to unmerged work of mine, amend while nobody has reviewed it. After review, prefer a new commit, so nothing looks changed behind their back.
 - Force-push without asking only when the push was requested, the branch is my own PR branch and nobody has reviewed or commented on it. Use `--force-with-lease`. Otherwise ask.
+- When you see that my PR has merged, offer to remove its worktree and local branch, but only if they hold no uncommitted changes or commits missing from the PR.
 - Don't push to a PR until I have reviewed the changes locally: I review in VS Code, and each push is visible and triggers CI and AI reviews.
 - Don't commit, amend, write commit messages, push, or edit/comment on PRs unless asked for that specific action.
 - Follow the repo's own commit convention and PR template when present.
