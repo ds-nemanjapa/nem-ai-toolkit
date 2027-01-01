@@ -127,4 +127,7 @@ nem-ai-toolkit/
 - Keep `SKILL.md` short (about 25–45 lines). Move bulk into `references/` or
   `scripts/`.
 - Keep company-specific URLs, infrastructure, emails and workflows out.
+- Write instructions to the agent in the imperative. The owner is "I/me" in `rules/` and "the user" in skills.
+- One bullet is one instruction with its condition. Give a reason only if it changes what the agent does.
+- Spell out commands and flags only in a skill that documents that tool.
 - Bump `version` in both `plugin.json` files with every change you release.
