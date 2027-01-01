@@ -20,7 +20,7 @@ claude plugin marketplace add ds-nemanjapa/nem-ai-toolkit
 claude plugin install nem-ai-kit@nem-marketplace
 ```
 
-Restart Claude Code. Skills are namespaced, for example `/nem-ai-kit:epic-story`.
+Restart Claude Code. Skills are namespaced, for example `/nem-ai-kit:epic-context`.
 
 ### Codex
 
@@ -95,7 +95,7 @@ Also remove the three links above.
 | Question / task | Skill |
 | :--- | :--- |
 | "Why is prod broken? Triage this alert. How many users are affected?" | `incident-investigation` |
-| "Plan this epic" or "start the next story" | `epic-story` |
+| "Plan this epic" or "start the next story" | `epic-context` |
 
 ## Structure
 
