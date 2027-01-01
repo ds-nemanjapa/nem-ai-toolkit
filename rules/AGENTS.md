@@ -24,6 +24,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 ## Evidence & verification
 - Check claims at their source (code, configs, logs, docs) before concluding; never guess or fill gaps from memory.
 - Ask only if a wrong guess would change the result. Otherwise go ahead and say what you assumed.
+- Before asking me a question, explain the problem in a few plain sentences, as if I read nothing above, and say what each answer leads to. Ask one question at a time.
 - Start new work from fresh `origin/main`. Review a branch as it is. For deployed behaviour, read the deployed version. Say which commit you used.
 - If a local tool is broken or outdated, fix my install (no temporary copies) and tell me. Ask first only if it needs sudo or could break another repo.
 - Check recent history on the touched paths for an existing fix.
