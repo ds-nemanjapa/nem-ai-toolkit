@@ -64,6 +64,21 @@ Claude Code: `/plugin`, then **Marketplaces**.
 `memory-guard.py` asks you before Claude writes an auto-memory file. Writes made
 through shell commands are not covered.
 
+`clean-worktrees.py` runs at session start and removes worktrees of the current
+repo, with their local branches, when your PR merged over 24 hours ago. It keeps
+a worktree that is locked, in use by a process, contains another worktree, or has
+uncommitted files or commits missing from the PR. Git-ignored files are deleted with the worktree.
+It needs `gh` and `lsof`. The next session start reports what was removed, and
+`~/.cache/nem-ai-kit/worktrees.log` keeps each branch and commit.
+
+```bash
+# List what would be removed
+python3 hooks/clean-worktrees.py --dry-run <repo>
+
+# Run the tests
+python3 -m unittest discover -s tests
+```
+
 ## Update
 
 ```bash

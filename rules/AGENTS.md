@@ -56,7 +56,6 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Keep one commit per logical change.
 - When asked to commit a fix to unmerged work of mine, amend while nobody has reviewed it. After review, prefer a new commit, so nothing looks changed behind their back.
 - Force-push without asking only when the push was requested, the branch is my own PR branch and nobody has reviewed or commented on it. Use `--force-with-lease`. Otherwise ask.
-- When you see that my PR has merged, offer to remove its worktree and local branch, but only if they hold no uncommitted changes or commits missing from the PR.
 - Follow the repo's own commit convention and PR template when present.
 - Include the absolute folder path when reporting edits.
 - Don't watch or poll PRs, comments, CI or rollouts. Check once when I ask.
