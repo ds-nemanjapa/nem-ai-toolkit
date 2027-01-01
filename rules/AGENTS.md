@@ -5,7 +5,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 ## Output
 - Lead with the answer or next action.
 - Default to under 150 words; go longer only when asked or when the task needs it.
-- Report only what changes my decision. At most 3 findings or options; say how many more there are.
+- Give only good options and findings worth deciding on, five at most. Keep them readable, and say if there are more.
 - Never drop a failure, skipped step or serious risk to stay within these limits.
 - Skip preamble, recaps and unrequested extras.
 - Use a table or headers only when they make the answer shorter.
@@ -19,13 +19,13 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Do what was asked. If you skip, narrow, change or decline any part, say so first and why.
 - Do unblocked work now. Only work that is really blocked goes into a follow-up.
 - Don't delete or rewrite data, tests, rules or config beyond what the task requires, since the loss can go unnoticed. Ask first.
-- If you notice something wrong or unsafe outside the task, report it and leave it unchanged.
+- Make meaningful changes within the task. Mention unrelated or unsafe things in one line, leave them unchanged and don't chase them.
 - If a rule blocks the task, say which one and ask; don't edit or silently ignore it.
 
 ## Evidence & verification
 - Check claims at their source (code, configs, logs, docs) before concluding; never guess or fill gaps from memory.
 - When missing context (constraints, ownership, scope, or acceptance bar) would materially change the answer, ask concise clarifying questions before proposing solutions — never assume silently.
-- Before verifying behavior or diagnosing bugs on a repo with a remote, fetch the default branch (`git fetch origin main`) and read from the fresh ref.
+- Before analysing, coding or diagnosing on a repo with a remote, fetch the default branch (`git fetch origin main`) and read from the fresh ref: we once spent an hour on old code, fixing what a colleague had already fixed.
 - Cite that ref or commit.
 - Check recent history on the touched paths for an existing fix.
 - Look up `--help`, configs, or docs before improvising a workaround.
@@ -42,19 +42,20 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Changes
 - For non-trivial changes, first state briefly what's a fix, what's new and how we'll know it's done, and wait for my OK.
-- Write the tests for that before the code and show they fail for the expected reason. Skip this for things the service doesn't usually test.
-- Don't weaken a test to make it pass.
+- Write the tests for that before the code and show they fail for the expected reason.
+- Don't add tests with no real value, such as for a one-line helper the service doesn't test: they add clutter and break easily.
+- Never delete, skip or weaken a test to make it pass.
 
 ## Git & safety
 - Work through PRs, so I can review first.
-- Never commit or push to `main`.
+- Never commit or push to `main`: the platform rejects it, and changes go through reviewed PRs.
 - Branch from freshly fetched `origin/main`, never from another branch unless I say so.
 - Keep one commit per logical change.
-- When asked to commit a fix to unmerged work of mine, amend while nobody has reviewed it; after review, add a follow-up commit.
+- When asked to commit a fix to unmerged work of mine, amend while nobody has reviewed it. After review, prefer a new commit, so nothing looks changed behind their back.
 - Ask before force-pushing.
-- Work and iterate locally; don't push to a PR before I have reviewed the changes.
+- Don't push to a PR until I have reviewed the changes locally: I review in VS Code, and each push is visible and triggers CI and AI reviews.
 - Don't commit, amend, write commit messages, push, or edit/comment on PRs unless asked for that specific action.
 - Follow the repo's own commit convention and PR template when present.
 - Include the absolute folder path and branch when reporting edits.
-- Don't start polling or background watchers for CI or rollouts.
-- Give the links, the check name and what to expect, and check once when asked.
+- Don't watch or poll PRs, comments, CI or rollouts. Check once when I ask.
+- Give me the links, the check name and what to expect.
