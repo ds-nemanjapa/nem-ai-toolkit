@@ -1,11 +1,7 @@
 ---
 name: incident-investigation
 description: >-
-  Fast triage and structured root-cause investigation for outages, bugs in
-  deployed environments, or runtime data-analysis questions using logs, traces,
-  metrics, and code. Use when triaging alerts, investigating root causes, or
-  counting affected users. Do not use for explaining code without runtime
-  symptoms.
+  Triages and root-causes outages and bugs in deployed environments from logs, traces, metrics and code, read-only. Use when triaging alerts, investigating a root cause or counting affected users. Not for explaining code without runtime symptoms.
 ---
 
 # Incident Investigation

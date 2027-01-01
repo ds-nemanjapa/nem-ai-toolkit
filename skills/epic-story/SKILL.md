@@ -1,9 +1,7 @@
 ---
 name: epic-story
 description: >-
-  Plans an epic into stories, or starts and finishes one story using a shared
-  epic file. Use for multi-story work with shared context. Do not use for single
-  small changes.
+  Plans an epic into stories, and starts or finishes one story using a shared epic file. Use for multi-story work with shared context, not for single small changes.
 ---
 
 # Epic and Story

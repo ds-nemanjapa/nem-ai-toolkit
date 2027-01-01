@@ -1,10 +1,7 @@
 ---
 name: arch-decision
 description: >-
-  Read-only architecture analysis and trade-off evaluation comparing concrete
-  design options against stated constraints. Use when choosing between designs,
-  evaluating migrations, or drafting an ADR/RFC recommendation. Do not use for
-  hands-on spike scoping (use poc-planning).
+  Analyzes and compares concrete design options against stated constraints, read-only. Use when choosing between designs, evaluating a migration or drafting an ADR/RFC recommendation. Not for hands-on spikes (use nem-ai-kit:poc-planning).
 ---
 
 # Architecture Decision
@@ -23,7 +20,7 @@ configs, or docs — do not guess system behavior.
 4. **Recommend clearly.** Pick one option, explain why it beats the runner-up,
    and list the concrete risks plus how to validate or reverse the choice.
    Call out any unknown that warrants a focused spike (handoff to
-   `poc-planning`).
+   `nem-ai-kit:poc-planning`).
 
 ## Output
 
