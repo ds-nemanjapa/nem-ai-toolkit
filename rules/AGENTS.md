@@ -53,7 +53,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 - Branch from freshly fetched `origin/main`, never from another branch unless I say so.
 - Keep one commit per logical change.
 - When asked to commit a fix to unmerged work of mine, amend while nobody has reviewed it. After review, prefer a new commit, so nothing looks changed behind their back.
-- Ask before force-pushing.
+- Force-push without asking only when the push was requested, the branch is my own PR branch and nobody has reviewed or commented on it. Use `--force-with-lease`. Otherwise ask.
 - Don't push to a PR until I have reviewed the changes locally: I review in VS Code, and each push is visible and triggers CI and AI reviews.
 - Don't commit, amend, write commit messages, push, or edit/comment on PRs unless asked for that specific action.
 - Follow the repo's own commit convention and PR template when present.
