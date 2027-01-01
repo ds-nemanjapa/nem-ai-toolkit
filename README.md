@@ -126,6 +126,9 @@ nem-ai-toolkit/
 - Every skill ends with an **Output** section.
 - Keep `SKILL.md` short (about 25–45 lines). Move bulk into `references/` or
   `scripts/`.
+- One skill owns each fact. Others name it as `plugin:skill` and don't copy it.
+- Point to a skill's own files with `${CLAUDE_SKILL_DIR}`.
+- Keep dates, commit hashes and one-off measurements out of skills.
 - Keep company-specific URLs, infrastructure, emails and workflows out.
 - Write instructions to the agent in the imperative. The owner is "I/me" in `rules/` and "the user" in skills.
 - One bullet is one instruction with its condition. Give a reason only if it changes what the agent does.

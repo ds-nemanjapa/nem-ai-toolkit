@@ -1,10 +1,7 @@
 ---
 name: poc-planning
 description: >-
-  Scopes a minimal, isolated proof of concept to answer one concrete technical
-  question. Use when designing a spike, feasibility test, or experiment before
-  committing to a full implementation. Do not use to compare already-understood
-  design trade-offs (use arch-decision).
+  Scopes a minimal, isolated proof of concept that answers one technical question. Use when designing a spike, feasibility test or experiment before a full implementation. Not for comparing already-understood trade-offs (use nem-ai-kit:arch-decision).
 ---
 
 # PoC Planning

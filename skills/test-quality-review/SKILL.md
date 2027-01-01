@@ -1,10 +1,7 @@
 ---
 name: test-quality-review
 description: >-
-  Read-only audit of tests in a diff, PR, or directory for real behavioral
-  value, edge-case coverage, and coverage-padding anti-patterns. Use when
-  reviewing test effectiveness or auditing weak/flaky tests. Do not use for
-  security vulnerability audits.
+  Audits tests in a diff, PR or directory for real behavioral value, edge-case coverage and coverage padding, read-only. Use when reviewing test effectiveness or weak or flaky tests. Not for security audits.
 ---
 
 # Test Quality Review
