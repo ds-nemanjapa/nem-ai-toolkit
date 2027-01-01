@@ -96,6 +96,9 @@ Also remove the three links above.
 | :--- | :--- |
 | "Why is prod broken? Triage this alert. How many users are affected?" | `incident-investigation` |
 | "Plan this epic" or "start the next story" | `epic-context` |
+| "Would these tests catch a broken change?" | `mutation-challenger` |
+
+`mutation-challenger` is adapted from [inanna-malick/agent-skills](https://github.com/inanna-malick/agent-skills) under the MIT license in its folder.
 
 ## Structure
 
