@@ -7,9 +7,9 @@ A small personal plugin of workflow skills and working rules for **Claude Code**
 
 | Tool | Skills | Rules (`rules/AGENTS.md`) | Install tested |
 | :--- | :--- | :--- | :--- |
-| Claude Code | Yes | Manual step | Yes (2.1.350) |
-| Codex | Yes | Manual step | Yes (0.176.0) |
-| Antigravity | Yes | Expected to load automatically (not yet checked) | Yes |
+| Claude Code | Yes | One link | Yes (2.1.350) |
+| Codex | Yes | One link | Yes (0.176.0) |
+| Antigravity | Yes | One link | Yes |
 
 ## Install
 
@@ -43,27 +43,21 @@ agy plugin install ./nem-ai-toolkit
 
 Start a new session and the skills should show up.
 
-## Enable the rules (Claude Code and Codex)
+## Enable the rules (once per machine)
 
-Installing the plugin does **not** load `rules/AGENTS.md` in these two tools.
-Clone the repo, then run the commands below from the folder that contains the
-clone.
-
-**Claude Code:** import the file into your global memory. It stays in sync when
-you `git pull`.
+Installing the plugin does not load `rules/AGENTS.md` in Claude Code or Codex.
+Link it from the copy Claude Code keeps of this marketplace, so no clone is
+needed. `ln` fails if the target file already exists.
 
 ```bash
-mkdir -p ~/.claude
-printf '\n@%s\n' "$PWD/nem-ai-toolkit/rules/AGENTS.md" >> ~/.claude/CLAUDE.md
+mkdir -p ~/.claude/rules ~/.codex ~/.gemini
+ln -s ~/.claude/plugins/marketplaces/nem-marketplace/rules/AGENTS.md ~/.claude/rules/nem-shared.md
+ln -s ~/.claude/plugins/marketplaces/nem-marketplace/rules/AGENTS.md ~/.codex/AGENTS.md
+ln -s ~/.claude/plugins/marketplaces/nem-marketplace/rules/AGENTS.md ~/.gemini/AGENTS.md
 ```
 
-**Codex:** append a copy to your global instructions. Run this once, and replace
-the copied section by hand when the rules change.
-
-```bash
-mkdir -p ~/.codex
-cat nem-ai-toolkit/rules/AGENTS.md >> ~/.codex/AGENTS.md
-```
+To get changes automatically, turn on auto-update for `nem-marketplace` in
+Claude Code: `/plugin`, then **Marketplaces**.
 
 ## Update
 
@@ -89,7 +83,7 @@ codex plugin remove nem-ai-kit@nem-marketplace
 codex plugin marketplace remove nem-marketplace
 ```
 
-Also remove any rules you added to `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
+Also remove the three links above.
 
 ## Skills
 
