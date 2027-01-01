@@ -37,7 +37,7 @@ Always-on defaults. Keep repository-specific rules in each repo's own `AGENTS.md
 
 ## Git & safety
 - Work through PRs: branch from freshly fetched `origin/main`, never commit or push to `main`, so I can review first. Never branch from another branch unless I say so.
-- Keep history small: one commit per logical change. When asked to commit a fix to unmerged work of mine, amend instead of adding a commit, and ask before force-pushing.
+- Keep history small: one commit per logical change. When asked to commit a fix to unmerged work of mine, amend while nobody has reviewed it, and ask before force-pushing. After review, add a follow-up commit.
 - Don't commit, amend, write commit messages, push, or edit/comment on PRs unless asked for that specific action.
 - Follow the repo's own commit convention and PR template when present.
 - Include the absolute folder path and branch when reporting edits.
